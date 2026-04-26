@@ -1,0 +1,75 @@
+# Node / TypeScript - Typical .gitignore
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Optional npm/yarn/pnpm caches
+.npm
+.yarn/*
+.pnp.*
+.pnp.js
+.pnpm-debug.log*
+
+# Build / output
+dist/
+build/
+out/
+lib/
+build/Release
+
+# TypeScript
+*.tsbuildinfo
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime / PID files
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Environment files (keep examples)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Framework / bundler caches
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.svelte-kit/
+.vite/
+.vercel/
+.turbo/
+.cache-loader/
+.esbuild/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.swp
+*.swo
+node_repl_history

@@ -1,5 +1,5 @@
-import { type Product } from '@domain/entities/product.entity';
-import { type ProductRepository } from '@application/ports/product.repository';
+import { type Product } from '@domain/entities/ProductEntity';
+import { type ProductRepository } from '@application/ports/ProductRepository';
 
 export type GetProductInput = {
   id: string;

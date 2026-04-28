@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Order, OrderItem, type OrderStatus } from '@domain/entities/order.entity.ts';
+import { Order, OrderItem, type OrderStatus } from '@domain/entities/OrderEntity.ts';
 
 describe('OrderItem Entity', () => {
   describe('constructor', () => {

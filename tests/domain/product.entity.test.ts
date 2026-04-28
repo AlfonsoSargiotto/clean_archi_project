@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Product } from '../../src/domain/entities/product.entity.ts';
+import { Product } from '@domain/entities/ProductEntity.ts';
 
 describe('Product Entity', () => {
   const createProductProps = () => ({

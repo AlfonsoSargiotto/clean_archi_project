@@ -27,8 +27,8 @@ Este archivo define convenciones sencillas y prácticas para el proyecto `e-comm
 - **Controladores HTTP:** Recurso + `Controller` y métodos describen la acción
 	- Ejemplo: `OrdersController.create`, `OrdersController.getById`.
 
-- **Nombres de ficheros:** kebab-case para archivos, TypeScript archivos con sufijo semántico
-	- Ejemplo: `create-order.usecase.ts`, `orders.controller.ts`, `order.entity.ts`.
+- **Nombres de archivos:** PascalCase con sufijo semántico
+	- Ejemplo: `CreateProductUseCase.ts`, `ProductsController.ts`, `ProductEntity.ts`.
 
 ## Estructura recomendada (mapeo simple)
 

@@ -1,7 +1,7 @@
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import { type CreateProductUseCase } from '@application/use-cases/create-product.usecase';
-import { type GetProductUseCase } from '@application/use-cases/get-product.usecase';
-import { type DeleteProductUseCase } from '@application/use-cases/delete-product.usecase';
+import { type CreateProductUseCase } from '@application/use-cases/CreateProductUseCase.ts';
+import { type GetProductUseCase } from '@application/use-cases/GetProductUseCase.ts';
+import { type DeleteProductUseCase } from '@application/use-cases/DeleteProductUseCase.ts';
 
 export class ProductsController {
   constructor(

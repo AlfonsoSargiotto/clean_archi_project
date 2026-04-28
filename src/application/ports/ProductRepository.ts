@@ -1,4 +1,4 @@
-import { type Product } from '@domain/entities/product.entity';
+import { type Product } from '@domain/entities/ProductEntity.ts';
 
 export interface ProductRepository {
   save(product: Product): Promise<void>;

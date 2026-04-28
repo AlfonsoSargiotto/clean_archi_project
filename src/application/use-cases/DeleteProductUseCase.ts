@@ -1,4 +1,4 @@
-import { type ProductRepository } from '@application/ports/product.repository';
+import { type ProductRepository } from '@application/ports/ProductRepository';
 
 export type DeleteProductInput = {
   id: string;

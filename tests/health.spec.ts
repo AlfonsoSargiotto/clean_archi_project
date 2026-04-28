@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { healthCheck, type HealthResponse } from '../src/shared/health';
+import { healthCheck, type HealthResponse } from '@shared/Health';
 
 describe('healthCheck', () => {
   it('should return ok status', () => {

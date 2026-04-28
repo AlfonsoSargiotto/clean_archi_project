@@ -1,6 +1,6 @@
-import { Product, type ProductProps } from '@domain/entities/product.entity';
-import { type ProductRepository } from '@application/ports/product.repository';
-import { generateId } from '@shared/id-generator';
+import { Product, type ProductProps } from '@domain/entities/ProductEntity.ts';
+import { type ProductRepository } from '@application/ports/ProductRepository.ts';
+import { generateId } from '@shared/IdGenerator.ts';
 
 export type CreateProductInput = {
   name: string;

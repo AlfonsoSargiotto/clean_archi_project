@@ -1,14 +1,24 @@
 import Fastify from 'fastify';
-import { InMemoryProductRepository } from '@infrastructure/adapters/in-memory/in-memory-product.repository';
-import { CreateProductUseCase } from '@application/use-cases/create-product.usecase';
-import { GetProductUseCase } from '@application/use-cases/get-product.usecase';
-import { DeleteProductUseCase } from '@application/use-cases/delete-product.usecase';
-import { ProductsController, registerProductsRoutes } from '@infrastructure/http/controllers/products.controller';
-import { healthCheck } from '@infrastructure/http/health';
+
+// Product dependencies
+import { InMemoryProductRepository } from '@infrastructure/adapters/in-memory/InMemoryProductRepository.ts';
+import { CreateProductUseCase } from '@application/use-cases/CreateProductUseCase.ts';
+import { GetProductUseCase } from '@application/use-cases/GetProductUseCase.ts';
+import { DeleteProductUseCase } from '@application/use-cases/DeleteProductUseCase.ts';
+import { ProductsController, registerProductsRoutes } from '@infrastructure/http/controllers/ProductsController.ts';
+
+// Order dependencies
+import { InMemoryOrderRepository } from '@infrastructure/adapters/in-memory/InMemoryOrderRepository.ts';
+import { CreateOrderUseCase } from '@application/use-cases/CreateOrderUseCase.ts';
+import { GetOrderUseCase } from '@application/use-cases/GetOrderUseCase.ts';
+import { GetAllOrdersUseCase } from '@application/use-cases/GetAllOrdersUseCase.ts';
+import { OrdersController, registerOrdersRoutes } from '@infrastructure/http/controllers/OrdersController.ts';
+
+import { healthCheck } from '@infrastructure/http/Health.ts';
 
 const app = Fastify({ logger: true });
 
-// Dependency injection - Wiring
+// Dependency injection - Wiring (Products)
 const productRepository = new InMemoryProductRepository();
 const createProductUseCase = new CreateProductUseCase(productRepository);
 const getProductUseCase = new GetProductUseCase(productRepository);
@@ -20,9 +30,22 @@ const productsController = new ProductsController(
   deleteProductUseCase
 );
 
+// Dependency injection - Wiring (Orders)
+const orderRepository = new InMemoryOrderRepository();
+const createOrderUseCase = new CreateOrderUseCase(orderRepository);
+const getOrderUseCase = new GetOrderUseCase(orderRepository);
+const getAllOrdersUseCase = new GetAllOrdersUseCase(orderRepository);
+
+const ordersController = new OrdersController(
+  createOrderUseCase,
+  getOrderUseCase,
+  getAllOrdersUseCase
+);
+
 // Routes
 app.get('/health', () => healthCheck());
 registerProductsRoutes(app, productsController);
+registerOrdersRoutes(app, ordersController);
 
 // Start server
 const start = async () => {

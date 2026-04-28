@@ -6,7 +6,7 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
-    "dev": "tsx main.ts"
+    "dev": "tsx src/infrastructure/http/server.ts"
   },
   "author": "",
   "license": "ISC",
@@ -16,5 +16,8 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "fastify": "^5.8.5"
   }
 }

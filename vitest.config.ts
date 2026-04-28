@@ -7,17 +7,18 @@ const __dirname = dirname(__filename);
 
 export default defineConfig({
   test: {
-    include: ['tests/**/*.spec.ts', 'sr/**/*.spec.ts'],
+    include: ['tests/**/*.spec.ts', 'tests/**/*.test.ts'],
     environment: 'node',
     globals: true,
   },
   resolve: {
     alias: {
       '@': '/src',
-      'domain': resolve(__dirname, '/src/domain'),
-      'application': resolve(__dirname, '/src/application'),
-      'infrastructure': resolve(__dirname, '/src/infrastructure'),
-      'shared': resolve(__dirname, '/src/shared'),
+      '@application': resolve(__dirname, '/src/application'),
+      '@composition': resolve(__dirname, '/src/composition'),
+      '@domain': resolve(__dirname, '/src/domain'),
+      '@infrastructure': resolve(__dirname, '/src/infrastructure'),
+      '@shared': resolve(__dirname, '/src/shared'),
     },
   },
 });
